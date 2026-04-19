@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Investigación: Taquicardia Emocional</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+        body { font-family: 'Outfit', sans-serif; background-color: #f8fafc; color: #1e293b; }
+        .card-info { background: white; border-radius: 1.5rem; border: 1px solid #e2e8f0; padding: 1.5rem; }
+        .badge { display: inline-block; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.7rem; font-weight: bold; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .loader { border: 3px solid #f3f3f3; border-top: 3px solid #6366f1; border-radius: 50%; width: 24px; height: 24px; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="pb-20">
+
+    <nav class="bg-white/90 backdrop-blur-md border-b border-slate-200 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="font-bold text-indigo-700 flex items-center gap-2">
+                <span class="text-xl">📚</span> INVESTIGACIÓN MÉDICA ACADÉMICA
+            </div>
+            <div class="text-[9px] font-bold text-slate-400 uppercase tracking-widest text-right">
+                Investigador: Samuel Nossa<br>Proyecto Salud Mental 2024
+            </div>
+        </div>
+    </nav>
+
+    <header class="py-12 px-6 text-center max-w-4xl mx-auto">
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-3 tracking-tight">Análisis de la Taquicardia Emocional</h1>
+        <p class="text-slate-500 text-base leading-relaxed">Estudio sobre la respuesta autonómica cardiovascular frente a estímulos psicológicos.</p>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6">
+        
+        <!-- INFORMACIÓN TEÓRICA -->
+        <section class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="card-info border-l-4 border-l-indigo-500">
+                    <h3 class="font-bold text-indigo-700 mb-2">Fisiopatología</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">La taquicardia emocional se origina en el <strong>Eje Hipotálamo-Hipofisario-Adrenal</strong>. Ante el estrés, se libera adrenalina que estimula los receptores beta-1 del corazón, aumentando la frecuencia cardiaca sinusal.</p>
+                </div>
+                <div class="card-info border-l-4 border-l-rose-500">
+                    <h3 class="font-bold text-rose-700 mb-2">Signos Clínicos</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">Se manifiesta con palpitaciones rítmicas, disnea suspirosa y, en ocasiones, parestesias (hormigueo) debido a la hiperventilación que acompaña a la ansiedad aguda.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- GENERADOR PERSONALIZADO -->
+        <section class="mb-16">
+            <div class="bg-slate-900 rounded-[2.5rem] p-8 md:p-12 text-white shadow-2xl">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-bold">Generador de Protocolo Dinámico</h3>
+                        <p class="text-indigo-200 text-sm opacity-80 leading-relaxed">Este motor de análisis evalúa tus síntomas específicos para ofrecerte una ruta de acción personalizada.</p>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="text-[9px] font-bold text-indigo-400 uppercase ml-1">Edad</label>
+                                <input type="number" id="age" value="15" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-indigo-400">
+                            </div>
+                            <div>
+                                <label class="text-[9px] font-bold text-indigo-400 uppercase ml-1">Clima</label>
+                                <select id="region" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none">
+                                    <option value="Cálido">Región Cálida</option>
+                                    <option value="Frío">Región Fría</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="text-[9px] font-bold text-indigo-400 uppercase ml-1">¿Cómo te sientes?</label>
+                            <textarea id="mood" rows="4" class="w-full bg-white/5 border border-white/10 p-4 rounded-2xl outline-none focus:border-indigo-400" placeholder="Ej: Me duele el pecho, estoy mareado y tengo examen..."></textarea>
+                        </div>
+                        
+                        <button onclick="runAnalysis()" id="btn-run" class="w-full bg-indigo-500 hover:bg-indigo-400 text-white font-bold py-5 rounded-2xl transition-all active:scale-95 shadow-lg shadow-indigo-500/20">
+                            Generar Mi Protocolo Personalizado
+                        </button>
+                    </div>
+
+                    <div id="res-box" class="bg-white/5 rounded-[2rem] border border-white/10 p-8 flex flex-col items-center justify-center min-h-[400px]">
+                        <div id="res-placeholder" class="text-center opacity-30">
+                            <div class="text-6xl mb-4">🩺</div>
+                            <p class="text-xs italic px-6">El sistema analizará tus palabras para construir una respuesta adaptada a tu situación.</p>
+                        </div>
+                        <div id="res-loading" class="hidden text-center">
+                            <div class="loader mx-auto mb-4"></div>
+                            <p class="text-xs font-bold text-indigo-400 animate-pulse uppercase">Analizando Síntomas...</p>
+                        </div>
+                        <div id="res-content" class="hidden w-full space-y-6">
+                            <div class="bg-white/10 p-5 rounded-2xl border border-white/10">
+                                <div class="badge bg-indigo-500/20 text-indigo-300">Análisis del Caso</div>
+                                <p id="out-diag" class="text-sm text-indigo-50 leading-relaxed"></p>
+                            </div>
+                            <div class="bg-emerald-500/10 p-5 rounded-2xl border border-emerald-500/20">
+                                <div class="badge bg-emerald-500/20 text-emerald-300">Acción Inmediata</div>
+                                <ul id="out-steps" class="text-xs text-emerald-100 space-y-3 font-medium"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- LÍNEAS DE APOYO -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+            <a href="tel:123" class="flex items-center justify-between p-6 bg-rose-50 border border-rose-100 rounded-3xl hover:bg-rose-100 transition-all group">
+                <div>
+                    <h4 class="font-bold text-rose-700">Línea Nacional de Emergencias</h4>
+                    <p class="text-[10px] text-rose-500 font-bold uppercase">Marcar 123</p>
+                </div>
+                <span class="text-2xl grayscale group-hover:grayscale-0 transition-all">🚑</span>
+            </a>
+            <a href="tel:106" class="flex items-center justify-between p-6 bg-indigo-50 border border-indigo-100 rounded-3xl hover:bg-indigo-100 transition-all group">
+                <div>
+                    <h4 class="font-bold text-indigo-700">Línea de Salud Mental</h4>
+                    <p class="text-[10px] text-indigo-500 font-bold uppercase">Marcar 106</p>
+                </div>
+                <span class="text-2xl grayscale group-hover:grayscale-0 transition-all">🧠</span>
+            </a>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-10 opacity-30 text-[9px] uppercase tracking-[0.5em]">
+        Samuel Nossa | Proyecto de Grado 2024 | Basado en Guías Pediátricas
+    </footer>
+
+    <script>
+        // LÓGICA DE DIAGNÓSTICO INTELIGENTE LOCAL (Personalización sin API)
+        function analyzeLocally(input, age, region) {
+            const text = input.toLowerCase();
+            let analisis = "";
+            let pasos = [];
+
+            // 1. Análisis de Contexto
+            if (text.includes("examen") || text.includes("estudiar") || text.includes("colegio") || text.includes("tarea")) {
+                analisis = `A tus ${age} años, estás experimentando una taquicardia por estrés académico. Tu cuerpo ha liberado cortisol ante la presión de tus estudios en la región ${region}. `;
+                pasos.push("Técnica 'Grounding': Nombra 5 cosas que veas a tu alrededor para salir del bucle del examen.");
+            } else if (text.includes("ejercicio") || text.includes("correr") || text.includes("deporte")) {
+                analisis = `El esfuerzo físico en clima ${region} ha elevado tu frecuencia. Si la taquicardia persiste tras el reposo, es una respuesta autonómica prolongada. `;
+                pasos.push("Hidratación inmediata y reposo en posición semisentado.");
+            } else {
+                analisis = `A los ${age} años, este episodio parece ser una taquicardia sinusal reactiva. Es una respuesta de tu corazón a una emoción súbita que detectó tu sistema nervioso. `;
+            }
+
+            // 2. Análisis de Síntomas Físicos
+            if (text.includes("mareo") || text.includes("desmayo") || text.includes("luz")) {
+                analisis += "El mareo indica una ligera caída de tensión por hiperventilación.";
+                pasos.push("Aplica el 'Reflejo del Buzo': Moja tu nuca y frente con agua fría para frenar el mareo.");
+            }
+            if (text.includes("pecho") || text.includes("duele") || text.includes("opresion")) {
+                analisis += " La opresión es común cuando los músculos intercostales se tensan por la ansiedad.";
+                pasos.push("Realiza la Maniobra de Valsalva: exhala con fuerza contra tu boca cerrada por 10 segundos.");
+            }
+            if (text.includes("miedo") || text.includes("morir") || text.includes("pánico")) {
+                analisis += " Los síntomas cognitivos de pánico están intensificando tu ritmo cardíaco.";
+                pasos.push("Respiración Diafragmática: Inhala 4s, retén 2s, exhala en 6s para activar el nervio vago.");
+            }
+
+            // Pasos por defecto si hay pocos datos
+            if (pasos.length < 3) {
+                pasos.push("Busca un lugar con ventilación y luz tenue.");
+                pasos.push("Contacta a un adulto de confianza o usa las líneas de apoyo si los latidos no bajan en 15 min.");
+            }
+
+            return { analisis, pasos };
+        }
+
+        async function runAnalysis() {
+            const mood = document.getElementById('mood').value;
+            if(!mood) return;
+
+            const box = document.getElementById('res-box');
+            const placeholder = document.getElementById('res-placeholder');
+            const loading = document.getElementById('res-loading');
+            const content = document.getElementById('res-content');
+            const btn = document.getElementById('btn-run');
+
+            box.classList.remove('hidden');
+            placeholder.classList.add('hidden');
+            loading.classList.remove('hidden');
+            content.classList.add('hidden');
+            btn.disabled = true;
+
+            const age = document.getElementById('age').value;
+            const region = document.getElementById('region').value;
+
+            // Simular pensamiento del sistema
+            await new Promise(r => setTimeout(r, 1200));
+
+            // Ejecutar el motor de análisis local
+            const result = analyzeLocally(mood, age, region);
+
+            document.getElementById('out-diag').innerText = result.analisis;
+            document.getElementById('out-steps').innerHTML = result.pasos.map(p => `<li>• ${p}</li>`).join("");
+
+            loading.classList.add('hidden');
+            content.classList.remove('hidden');
+            btn.disabled = false;
+        }
+    </script>
+</body>
+</html>
